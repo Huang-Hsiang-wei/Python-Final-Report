@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Database files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Virtual environment
+.venv/
+venv/
+
+# PyCharm settings
+.idea/
