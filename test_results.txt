@@ -1,0 +1,35 @@
+test_workflow (test_http.HTTPTests.test_workflow) ... 127.0.0.1 - - [06/Dec/2026 18:48:50] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "POST /availability HTTP/1.1" 303 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "POST /availability HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "POST /complete HTTP/1.1" 303 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "POST /delete HTTP/1.1" 303 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 18:48:50] "POST /save HTTP/1.1" 400 -
+ok
+test_01_create_persistence (test_prototype.Tests.test_01_create_persistence) ... ok
+test_02_edit_delete (test_prototype.Tests.test_02_edit_delete) ... ok
+test_03_window_and_capacity (test_prototype.Tests.test_03_window_and_capacity) ... ok
+test_04_priority_overdue (test_prototype.Tests.test_04_priority_overdue) ... ok
+test_05_optional_and_completed (test_prototype.Tests.test_05_optional_and_completed) ... ok
+test_06_invalid_date_hours (test_prototype.Tests.test_06_invalid_date_hours) ... ok
+test_07_invalid_capacity (test_prototype.Tests.test_07_invalid_capacity) ... ok
+test_08_priority_rules (test_prototype.Tests.test_08_priority_rules) ... ok
+test_09_missing_hours_and_stable_order (test_prototype.Tests.test_09_missing_hours_and_stable_order) ... ok
+test_10_daily_totals_and_year_boundary (test_prototype.Tests.test_10_daily_totals_and_year_boundary) ... ok
+test_11_batch_atomicity (test_prototype.Tests.test_11_batch_atomicity) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.637s
+
+OK
