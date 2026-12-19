@@ -14,3 +14,14 @@ venv/
 
 # PyCharm settings
 .idea/
+
+# Local archives, credentials and other database formats
+*.zip
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+.pytest_cache/
