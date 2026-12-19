@@ -71,54 +71,53 @@ class AutoScheduleHTTPTests(unittest.TestCase):
         return [float(n) for n in matches]
 
     def test_save_recalculates_and_shows_changed_daily_hours(self):
-        self.assertEqual(self.daily(self.get('/tasks')), [0]*7)
+        self.assertEqual(self.daily(self.get('/')), [0]*7)
         a = self.save('普通物理作業', 6, 3)
         self.assertIn('任務已儲存，已自動重新排程', a)
         self.assertIn('已排 6.00 / 6.00 h', a)
-        self.assertIn('普通物理作業', self.week(a))
-        self.assertEqual(self.daily(a), [2,2,2,0,0,0,0])
+        self.assertIn('普通物理作業', self.week(self.get('/')))
+        self.assertEqual(self.daily(self.get('/')), [2,2,2,0,0,0,0])
         b = self.save('近代物理作業', 3, 1)
-        self.assertEqual(self.daily(b), [3,3,3,0,0,0,0])
+        self.assertEqual(self.daily(self.get('/')), [3,3,3,0,0,0,0])
         self.assertIn('目前已排入 2 項任務、共 9.00 h', b)
-        self.assertIn('近代物理作業', self.week(b))
+        self.assertIn('近代物理作業', self.week(self.get('/')))
         self.assertIn((self.today+timedelta(days=3)).isoformat(), b)
-        self.assertEqual(self.daily(b), self.daily(self.get('/')))
 
     def test_edit_and_missing_hours(self):
         empty = self.save('未知工時', '', 3)
         self.assertIn('未填工時，尚未排入', empty)
         self.assertIn('1 項任務缺少工時', empty)
-        self.assertIn('未填剩餘工時：物理／未知工時', empty)
-        self.assertEqual(sum(self.daily(empty)), 0)
+        self.assertIn('未填剩餘工時：物理／未知工時', self.get('/'))
+        self.assertEqual(sum(self.daily(self.get('/'))), 0)
         filled = self.save('未知工時', 4, 3, task_id=1)
         self.assertIn('已排 4.00 / 4.00 h', filled)
-        self.assertEqual(sum(self.daily(filled)), 4)
-        self.assertNotIn('未填剩餘工時：物理／未知工時', filled)
+        self.assertEqual(sum(self.daily(self.get('/'))), 4)
+        self.assertNotIn('未填剩餘工時：物理／未知工時', self.get('/'))
 
     def test_progress_cancel_restore_and_delete(self):
         self.save('待辦', 6, 3)
         progress = self.post('/progress', {'id': 1, 'remaining': 2})
         self.assertIn('剩餘工時已更新，已自動重新排程', progress)
-        self.assertEqual(sum(self.daily(progress)), 2)
+        self.assertEqual(sum(self.daily(self.get('/'))), 2)
         cancelled = self.post('/cancel', {'id': 1, 'value': 1})
-        self.assertEqual(sum(self.daily(cancelled)), 0)
+        self.assertEqual(sum(self.daily(self.get('/'))), 0)
         restored = self.post('/cancel', {'id': 1, 'value': 0})
-        self.assertEqual(sum(self.daily(restored)), 2)
+        self.assertEqual(sum(self.daily(self.get('/'))), 2)
         complete = self.post('/complete', {'id': 1, 'completed': 1})
-        self.assertEqual(sum(self.daily(complete)), 0)
+        self.assertEqual(sum(self.daily(self.get('/'))), 0)
         reopened = self.post('/complete', {'id': 1, 'completed': 0})
-        self.assertEqual(sum(self.daily(reopened)), 2)
+        self.assertEqual(sum(self.daily(self.get('/'))), 2)
         deleted = self.post('/delete', {'id': 1})
         self.assertIn('任務已刪除，已自動重新排程', deleted)
-        self.assertEqual(sum(self.daily(deleted)), 0)
+        self.assertEqual(sum(self.daily(self.get('/'))), 0)
 
     def test_limit_reports_partial_plan(self):
         self.save('急迫任務', 20, 0)
         body = self.post('/preferences', {'limit': 1, 'buffer': 0, 'session': 60})
         self.assertIn('排程偏好已儲存，已自動重新排程', body)
-        self.assertIn('期限風險', body)
+        self.assertIn('期限風險', self.get('/'))
         self.assertIn('尚有 13.00 h 未排入', body)
-        self.assertEqual(self.daily(body), [1]*7)
+        self.assertEqual(self.daily(self.get('/')), [1]*7)
         self.assertIn('已排 7.00 / 20.00 h', self.get('/tasks'))
 
     def test_distant_exam_visible_even_outside_week(self):
@@ -126,7 +125,7 @@ class AutoScheduleHTTPTests(unittest.TestCase):
         self.assertIn('已排 40.00 / 40.00 h', body)
         self.assertIn('首次建議安排：', body)
         self.assertIn('預計完成：', body)
-        self.assertEqual(sum(self.daily(body)), 0)
+        self.assertEqual(sum(self.daily(self.get('/'))), 0)
         self.assertIn('共 40.00 h；未來七天 0.00 h', body)
 
     def test_duplicate_navigation_removed_but_legacy_route_works(self):
@@ -166,14 +165,14 @@ class AutoScheduleHTTPTests(unittest.TestCase):
     def test_exam_shortfall_and_completion_remaining(self):
         self.save('期末考',8,0,kind='course_exam')
         body=self.post('/preferences', {'limit':2,'buffer':0,'session':60})
-        self.assertEqual(self.daily(body),[2,0,0,0,0,0,0])
+        self.assertEqual(self.daily(self.get('/')),[2,0,0,0,0,0,0])
         self.assertIn('尚有 6.00 h 未排入',body)
         taskpage=self.get('/tasks')
         self.assertIn('已排 2.00 / 8.00 h',taskpage)
         self.assertNotIn('預計完成：',taskpage)
         self.post('/progress',{'id':1,'remaining':3})
         completed=self.post('/progress',{'id':1,'remaining':0})
-        self.assertEqual(sum(self.daily(completed)),0)
+        self.assertEqual(sum(self.daily(self.get('/'))),0)
         self.assertIn('name="remaining" type="number" value="0.0"',completed)
         self.assertIn('已完成',completed)
         reopened=self.post('/complete',{'id':1,'completed':0})
@@ -182,11 +181,12 @@ class AutoScheduleHTTPTests(unittest.TestCase):
 
     def test_course_rename_preserves_task_progress_and_schedule(self):
         self.save('期末考',6,3,kind='course_task',hard_deadline=1)
-        before=self.post('/progress',{'id':1,'remaining':2})
+        self.post('/progress',{'id':1,'remaining':2})
+        before=self.daily(self.get('/'))
         renamed=self.post('/course_rename',{'id':1,'name':'普通物理'})
         self.assertIn('課程名稱已更新，已自動重新排程',renamed)
-        self.assertIn('普通物理／期末考',self.week(renamed))
-        self.assertEqual(self.daily(before),self.daily(renamed))
+        self.assertIn('普通物理／期末考',self.week(self.get('/')))
+        self.assertEqual(before,self.daily(self.get('/')))
         self.assertIn('name="remaining" type="number" value="2.0"',self.get('/progress'))
 
     def test_course_deletion_requires_confirmation_and_recalculates(self):
@@ -206,8 +206,8 @@ class AutoScheduleHTTPTests(unittest.TestCase):
         deleted=self.post('/course_delete',{**payload,'confirm':'1'})
         self.assertIn('課程及其所屬任務已刪除，已自動重新排程',deleted)
         self.assertNotIn('待刪任務',deleted)
-        self.assertIn('另一課程／保留任務',self.week(deleted))
-        self.assertEqual(sum(self.daily(deleted)),4)
+        self.assertIn('另一課程／保留任務',self.week(self.get('/')))
+        self.assertEqual(sum(self.daily(self.get('/'))),4)
         self.assertNotIn('待刪任務',self.get('/progress'))
 
     def test_empty_course_deletion_and_duplicate_name(self):
@@ -258,7 +258,77 @@ class AutoScheduleHTTPTests(unittest.TestCase):
         self.assertEqual(status, 400)
         self.assertNotIn('已自動重新排程', body)
         self.assertIn('工時須為非負有限數值', body)
-        self.assertEqual(sum(self.daily(body)), 3)
+        self.assertEqual(sum(self.daily(self.get('/'))), 3)
+
+    def assert_no_overview(self, html):
+        for marker in ('<h2>期限及資料提醒</h2>', '<h2>未來七天建議排程</h2>',
+                       'id="schedule-warnings"', 'id="weekly"'):
+            self.assertNotIn(marker, html)
+
+    def test_overview_sections_only_on_home(self):
+        self.save('未填工時', '', 3)
+        home=self.get('/')
+        for marker in ('<h2>期限及資料提醒</h2>', '<h2>未來七天建議排程</h2>',
+                       'id="schedule-warnings"', 'id="weekly"'):
+            self.assertEqual(home.count(marker), 1)
+        self.assertIn('未填剩餘工時：物理／未填工時', home)
+        for route in ('/tasks', '/tasks?edit=1', '/tasks?delete_course=1',
+                      '/progress', '/time', '/tasks?updated=save', '/progress?updated=preferences'):
+            with self.subTest(route=route):
+                self.assert_no_overview(self.get(route))
+
+    def test_combined_progress_and_preferences(self):
+        self.save('待辦', 6, 3)
+        page=self.get('/progress')
+        nav=page.split('<nav>',1)[1].split('</nav>',1)[0]
+        self.assertEqual(re.findall(r'href="([^"]+)"', nav), ['/', '/tasks', '/progress'])
+        self.assertIn('學習進度／偏好設定', nav)
+        self.assertIn('<h2>學習進度</h2>', page)
+        self.assertIn('<h2>排程偏好</h2>', page)
+        self.assertLess(page.index('<h2>學習進度</h2>'),page.index('<h2>排程偏好</h2>'))
+        self.assertIn('action="/progress"', page)
+        self.assertIn('action="/preferences"', page)
+        self.assertNotIn('不填每日上限即可自動推算', page)
+        self.assertNotIn('舊版逐日容量不再使用', page)
+        self.assertEqual(page, self.get('/time'))
+        self.assert_no_overview(page)
+
+    def test_preferences_save_and_validation_on_combined_page(self):
+        self.save('待辦', 6, 3)
+        status, location, _=self.request('POST','/preferences',
+            {'limit':1,'buffer':0,'session':45,'rest0':1})
+        self.assertEqual(status,303)
+        self.assertEqual(location,'/progress?updated=preferences')
+        saved=self.get(location)
+        self.assertIn('排程偏好已儲存，已自動重新排程',saved)
+        self.assertIn('name="limit" type="number" value="1.0"',saved)
+        self.assertIn('name="rest0" value="1" checked',saved)
+        self.assertIn('value="45" selected',saved)
+        self.assertIn('<h2>學習進度</h2>',saved)
+        self.assert_no_overview(saved)
+        homepage=self.get('/')
+        for i,h in enumerate(self.daily(homepage)):
+            self.assertLessEqual(h,1)
+            if (self.today+timedelta(days=i)).weekday()==0:
+                self.assertEqual(h,0)
+        status, _, error=self.request('POST','/preferences',{'limit':25,'buffer':0,'session':45})
+        self.assertEqual(status,400)
+        self.assertIn('role="alert"',error)
+        self.assertIn('<h2>學習進度</h2>',error)
+        self.assertIn('<h2>排程偏好</h2>',error)
+        self.assertIn('name="limit" type="number" value="1.0"',error)
+        self.assert_no_overview(error)
+        self.assertEqual(self.daily(homepage),self.daily(self.get('/')))
+
+    def test_success_notice_links_to_home_sections(self):
+        result=self.save('未知工時', '', 3)
+        self.assert_no_overview(result)
+        self.assertIn('href="/#schedule-warnings"',result)
+        self.assertIn('href="/#weekly"',result)
+        self.assertNotIn('href="#schedule-warnings"',result)
+        self.assertNotIn('href="#weekly"',result)
+        self.assertIn('id="schedule-warnings"',self.get('/'))
+        self.assertIn('id="weekly"',self.get('/'))
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

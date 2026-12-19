@@ -1,151 +1,212 @@
-test_course_deletion_requires_confirmation_and_recalculates (test_auto_schedule.AutoScheduleHTTPTests.test_course_deletion_requires_confirmation_and_recalculates) ... 127.0.0.1 - - [19/Dec/2026 11:14:48] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET /tasks?delete_course=1 HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "POST /course_delete HTTP/1.1" 400 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "POST /course_delete HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET /tasks?updated=course_delete HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET /progress HTTP/1.1" 200 -
+test_combined_progress_and_preferences (test_auto_schedule.AutoScheduleHTTPTests.test_combined_progress_and_preferences) ... 127.0.0.1 - - [19/Dec/2026 11:51:29] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET /progress HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET /time HTTP/1.1" 200 -
 ok
-test_course_rename_preserves_task_progress_and_schedule (test_auto_schedule.AutoScheduleHTTPTests.test_course_rename_preserves_task_progress_and_schedule) ... 127.0.0.1 - - [19/Dec/2026 11:14:48] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "POST /progress HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET /progress?updated=progress HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "POST /course_rename HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET /tasks?updated=course_rename HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:48] "GET /progress HTTP/1.1" 200 -
+test_course_deletion_requires_confirmation_and_recalculates (test_auto_schedule.AutoScheduleHTTPTests.test_course_deletion_requires_confirmation_and_recalculates) ... 127.0.0.1 - - [19/Dec/2026 11:51:29] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET /tasks?delete_course=1 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "POST /course_delete HTTP/1.1" 400 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "POST /course_delete HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET /tasks?updated=course_delete HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:29] "GET /progress HTTP/1.1" 200 -
 ok
-test_distant_exam_visible_even_outside_week (test_auto_schedule.AutoScheduleHTTPTests.test_distant_exam_visible_even_outside_week) ... 127.0.0.1 - - [19/Dec/2026 11:14:49] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:49] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:49] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:49] "GET /tasks?updated=save HTTP/1.1" 200 -
+test_course_rename_preserves_task_progress_and_schedule (test_auto_schedule.AutoScheduleHTTPTests.test_course_rename_preserves_task_progress_and_schedule) ... 127.0.0.1 - - [19/Dec/2026 11:51:30] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "POST /progress HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "GET /progress?updated=progress HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "POST /course_rename HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "GET /tasks?updated=course_rename HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "GET /progress HTTP/1.1" 200 -
 ok
-test_duplicate_navigation_removed_but_legacy_route_works (test_auto_schedule.AutoScheduleHTTPTests.test_duplicate_navigation_removed_but_legacy_route_works) ... 127.0.0.1 - - [19/Dec/2026 11:14:49] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:49] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:49] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:49] "GET /calendar HTTP/1.1" 200 -
+test_distant_exam_visible_even_outside_week (test_auto_schedule.AutoScheduleHTTPTests.test_distant_exam_visible_even_outside_week) ... 127.0.0.1 - - [19/Dec/2026 11:51:30] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:30] "GET / HTTP/1.1" 200 -
 ok
-test_edit_and_missing_hours (test_auto_schedule.AutoScheduleHTTPTests.test_edit_and_missing_hours) ... 127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /tasks?updated=save HTTP/1.1" 200 -
+test_duplicate_navigation_removed_but_legacy_route_works (test_auto_schedule.AutoScheduleHTTPTests.test_duplicate_navigation_removed_but_legacy_route_works) ... 127.0.0.1 - - [19/Dec/2026 11:51:31] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:31] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:31] "GET /calendar HTTP/1.1" 200 -
 ok
-test_empty_course_deletion_and_duplicate_name (test_auto_schedule.AutoScheduleHTTPTests.test_empty_course_deletion_and_duplicate_name) ... 127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /course_rename HTTP/1.1" 400 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /tasks?delete_course=2 HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /course_delete HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /tasks?updated=course_delete HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /course_delete HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /tasks?updated=course_delete HTTP/1.1" 200 -
+test_edit_and_missing_hours (test_auto_schedule.AutoScheduleHTTPTests.test_edit_and_missing_hours) ... 127.0.0.1 - - [19/Dec/2026 11:51:31] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:31] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:31] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:31] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:31] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:31] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:31] "GET / HTTP/1.1" 200 -
 ok
-test_exam_shortfall_and_completion_remaining (test_auto_schedule.AutoScheduleHTTPTests.test_exam_shortfall_and_completion_remaining) ... 127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /preferences HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /time?updated=preferences HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /tasks HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /progress HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /progress?updated=progress HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /progress HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /progress?updated=progress HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "POST /complete HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /tasks?updated=complete HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:50] "GET /progress HTTP/1.1" 200 -
+test_empty_course_deletion_and_duplicate_name (test_auto_schedule.AutoScheduleHTTPTests.test_empty_course_deletion_and_duplicate_name) ... 127.0.0.1 - - [19/Dec/2026 11:51:32] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "POST /course_rename HTTP/1.1" 400 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET /tasks?delete_course=2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "POST /course_delete HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET /tasks?updated=course_delete HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "POST /course_delete HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET /tasks?updated=course_delete HTTP/1.1" 200 -
 ok
-test_invalid_save_no_success_notice_or_changed_plan (test_auto_schedule.AutoScheduleHTTPTests.test_invalid_save_no_success_notice_or_changed_plan) ... 127.0.0.1 - - [19/Dec/2026 11:14:51] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:51] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:51] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:51] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:51] "POST /save HTTP/1.1" 400 -
+test_exam_shortfall_and_completion_remaining (test_auto_schedule.AutoScheduleHTTPTests.test_exam_shortfall_and_completion_remaining) ... 127.0.0.1 - - [19/Dec/2026 11:51:32] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "POST /preferences HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET /progress?updated=preferences HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "POST /progress HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET /progress?updated=progress HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "POST /progress HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET /progress?updated=progress HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "POST /complete HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET /tasks?updated=complete HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:32] "GET /progress HTTP/1.1" 200 -
 ok
-test_limit_reports_partial_plan (test_auto_schedule.AutoScheduleHTTPTests.test_limit_reports_partial_plan) ... 127.0.0.1 - - [19/Dec/2026 11:14:51] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:51] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:51] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:51] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:51] "POST /preferences HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:51] "GET /time?updated=preferences HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:51] "GET /tasks HTTP/1.1" 200 -
+test_invalid_save_no_success_notice_or_changed_plan (test_auto_schedule.AutoScheduleHTTPTests.test_invalid_save_no_success_notice_or_changed_plan) ... 127.0.0.1 - - [19/Dec/2026 11:51:33] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:33] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:33] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:33] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:33] "POST /save HTTP/1.1" 400 -
+127.0.0.1 - - [19/Dec/2026 11:51:33] "GET / HTTP/1.1" 200 -
 ok
-test_new_category_menu_and_previous_kind (test_auto_schedule.AutoScheduleHTTPTests.test_new_category_menu_and_previous_kind) ... 127.0.0.1 - - [19/Dec/2026 11:14:52] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "GET /tasks HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "GET /tasks?edit=1 HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "GET /tasks?edit=1 HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "GET /tasks?updated=save HTTP/1.1" 200 -
+test_limit_reports_partial_plan (test_auto_schedule.AutoScheduleHTTPTests.test_limit_reports_partial_plan) ... 127.0.0.1 - - [19/Dec/2026 11:51:33] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:33] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:33] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:33] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:33] "POST /preferences HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:33] "GET /progress?updated=preferences HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:33] "GET /tasks HTTP/1.1" 200 -
 ok
-test_policy_is_required_for_new_groups_and_major_exam_is_fixed (test_auto_schedule.AutoScheduleHTTPTests.test_policy_is_required_for_new_groups_and_major_exam_is_fixed) ... 127.0.0.1 - - [19/Dec/2026 11:14:52] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "POST /save HTTP/1.1" 400 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "GET /tasks?edit=2 HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:52] "POST /save HTTP/1.1" 400 -
+test_new_category_menu_and_previous_kind (test_auto_schedule.AutoScheduleHTTPTests.test_new_category_menu_and_previous_kind) ... 127.0.0.1 - - [19/Dec/2026 11:51:34] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /tasks?edit=1 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /tasks?edit=1 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /tasks?updated=save HTTP/1.1" 200 -
 ok
-test_progress_cancel_restore_and_delete (test_auto_schedule.AutoScheduleHTTPTests.test_progress_cancel_restore_and_delete) ... 127.0.0.1 - - [19/Dec/2026 11:14:53] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "POST /progress HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "GET /progress?updated=progress HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "POST /cancel HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "GET /progress?updated=cancel HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "POST /cancel HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "GET /progress?updated=cancel HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "POST /complete HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "GET /tasks?updated=complete HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "POST /complete HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "GET /tasks?updated=complete HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "POST /delete HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "GET /tasks?updated=delete HTTP/1.1" 200 -
+test_overview_sections_only_on_home (test_auto_schedule.AutoScheduleHTTPTests.test_overview_sections_only_on_home) ... 127.0.0.1 - - [19/Dec/2026 11:51:34] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /tasks?edit=1 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /tasks?delete_course=1 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /progress HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /time HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:34] "GET /progress?updated=preferences HTTP/1.1" 200 -
 ok
-test_same_exam_name_in_two_courses_is_distinguishable (test_auto_schedule.AutoScheduleHTTPTests.test_same_exam_name_in_two_courses_is_distinguishable) ... 127.0.0.1 - - [19/Dec/2026 11:14:53] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:53] "GET / HTTP/1.1" 200 -
+test_policy_is_required_for_new_groups_and_major_exam_is_fixed (test_auto_schedule.AutoScheduleHTTPTests.test_policy_is_required_for_new_groups_and_major_exam_is_fixed) ... 127.0.0.1 - - [19/Dec/2026 11:51:35] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "POST /save HTTP/1.1" 400 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "GET /tasks?edit=2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "POST /save HTTP/1.1" 400 -
 ok
-test_save_recalculates_and_shows_changed_daily_hours (test_auto_schedule.AutoScheduleHTTPTests.test_save_recalculates_and_shows_changed_daily_hours) ... 127.0.0.1 - - [19/Dec/2026 11:14:54] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "GET /tasks HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "GET / HTTP/1.1" 200 -
+test_preferences_save_and_validation_on_combined_page (test_auto_schedule.AutoScheduleHTTPTests.test_preferences_save_and_validation_on_combined_page) ... 127.0.0.1 - - [19/Dec/2026 11:51:35] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "POST /preferences HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "GET /progress?updated=preferences HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "POST /preferences HTTP/1.1" 400 -
+127.0.0.1 - - [19/Dec/2026 11:51:35] "GET / HTTP/1.1" 200 -
 ok
-test_stale_course_confirmation_keeps_new_tasks (test_auto_schedule.AutoScheduleHTTPTests.test_stale_course_confirmation_keeps_new_tasks) ... 127.0.0.1 - - [19/Dec/2026 11:14:54] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "GET /tasks?updated=course HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "GET /tasks?delete_course=1 HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "GET /tasks?updated=save HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "POST /course_delete HTTP/1.1" 400 -
-127.0.0.1 - - [19/Dec/2026 11:14:54] "GET / HTTP/1.1" 200 -
+test_progress_cancel_restore_and_delete (test_auto_schedule.AutoScheduleHTTPTests.test_progress_cancel_restore_and_delete) ... 127.0.0.1 - - [19/Dec/2026 11:51:36] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "POST /progress HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET /progress?updated=progress HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "POST /cancel HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET /progress?updated=cancel HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "POST /cancel HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET /progress?updated=cancel HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "POST /complete HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET /tasks?updated=complete HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "POST /complete HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET /tasks?updated=complete HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "POST /delete HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET /tasks?updated=delete HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET / HTTP/1.1" 200 -
+ok
+test_same_exam_name_in_two_courses_is_distinguishable (test_auto_schedule.AutoScheduleHTTPTests.test_same_exam_name_in_two_courses_is_distinguishable) ... 127.0.0.1 - - [19/Dec/2026 11:51:36] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:36] "GET / HTTP/1.1" 200 -
+ok
+test_save_recalculates_and_shows_changed_daily_hours (test_auto_schedule.AutoScheduleHTTPTests.test_save_recalculates_and_shows_changed_daily_hours) ... 127.0.0.1 - - [19/Dec/2026 11:51:37] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "GET / HTTP/1.1" 200 -
+ok
+test_stale_course_confirmation_keeps_new_tasks (test_auto_schedule.AutoScheduleHTTPTests.test_stale_course_confirmation_keeps_new_tasks) ... 127.0.0.1 - - [19/Dec/2026 11:51:37] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "GET /tasks?delete_course=1 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "POST /course_delete HTTP/1.1" 400 -
+127.0.0.1 - - [19/Dec/2026 11:51:37] "GET / HTTP/1.1" 200 -
+ok
+test_success_notice_links_to_home_sections (test_auto_schedule.AutoScheduleHTTPTests.test_success_notice_links_to_home_sections) ... 127.0.0.1 - - [19/Dec/2026 11:51:38] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:38] "GET /tasks?updated=course HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:38] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:38] "GET /tasks?updated=save HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:38] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:38] "GET / HTTP/1.1" 200 -
 ok
 test_ver32_data_preserves_deadline_policy (test_course_management.CategoryMigrationTests.test_ver32_data_preserves_deadline_policy) ... ok
 test_blank_duplicate_and_missing_course_rename (test_course_management.CourseManagementTests.test_blank_duplicate_and_missing_course_rename) ... ok
@@ -153,24 +214,24 @@ test_delete_rejects_wrong_name_or_task_snapshot (test_course_management.CourseMa
 test_delete_removes_only_course_and_all_attached_tasks (test_course_management.CourseManagementTests.test_delete_removes_only_course_and_all_attached_tasks) ... ok
 test_failed_course_delete_rolls_back_task_deletion (test_course_management.CourseManagementTests.test_failed_course_delete_rolls_back_task_deletion) ... ok
 test_rename_preserves_related_tasks_and_state (test_course_management.CourseManagementTests.test_rename_preserves_related_tasks_and_state) ... ok
-test_workflow (test_http.HTTPTests.test_workflow) ... 127.0.0.1 - - [19/Dec/2026 11:14:55] "GET /tasks HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "POST /course HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "POST /preferences HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "POST /preferences HTTP/1.1" 400 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "POST /save HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "GET /tasks HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "POST /complete HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "POST /delete HTTP/1.1" 303 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "GET /tasks HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 11:14:55] "POST /save HTTP/1.1" 400 -
+test_workflow (test_http.HTTPTests.test_workflow) ... 127.0.0.1 - - [19/Dec/2026 11:51:39] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "POST /course HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "POST /preferences HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "POST /preferences HTTP/1.1" 400 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "POST /save HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "POST /complete HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "POST /delete HTTP/1.1" 303 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:51:39] "POST /save HTTP/1.1" 400 -
 ok
 test_ver31_database_migration_and_legacy_kind (test_logic_review.MigrationTests.test_ver31_database_migration_and_legacy_kind) ... ok
 test_complete_and_restore_both_paths (test_logic_review.ProgressLogicTests.test_complete_and_restore_both_paths) ... ok
@@ -211,6 +272,6 @@ test_progress (test_scheduler.SchedulerTests.test_progress) ... ok
 test_rest (test_scheduler.SchedulerTests.test_rest) ... ok
 
 ----------------------------------------------------------------------
-Ran 59 tests in 8.136s
+Ran 63 tests in 10.761s
 
 OK

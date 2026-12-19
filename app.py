@@ -48,9 +48,9 @@ def schedule_feedback(a, updated):
     if a['missing']:
         summary+=f' {len(a["missing"])} 項任務缺少工時，暫未排程。'
     if a['warnings']:
-        summary+=' <a href="#schedule-warnings">查看期限及資料提醒</a>。'
+        summary+=' <a href="/#schedule-warnings">查看期限及資料提醒</a>。'
     return (f'<section class="{cls}" role="status"><strong>{UPDATE_MESSAGES[updated]}，已自動重新排程。</strong>'
-            f'<p>{summary}</p><a href="#weekly">查看本週排程</a>　<a href="/">查看完整排程總覽</a></section>')
+            f'<p>{summary}</p><a href="/#weekly">查看七天排程</a>　<a href="/">查看完整排程總覽</a></section>')
 
 def schedule_warnings(a):
     messages=''.join(f'<p class="warn">{e(w)}</p>' for w in a['warnings'])
@@ -157,7 +157,7 @@ def task_editor(courses,t,today):
 
 def page(db, view='home', edit=None, error='', updated='', confirm_course=None):
     tasks=db.tasks(); courses=db.courses(); p=db.preferences(); today=date.today(); a=schedule(tasks,p,today)
-    head='''<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>智慧學習排程 Ver3.3</title><style>'''+CSS+'''</style><header><strong>大學生學習負擔分析與智慧排程</strong> <small style="color:white">Ver3.3</small><nav><a href="/">首頁／排程總覽</a><a href="/tasks">課程與任務</a><a href="/progress">學習進度</a><a href="/time">偏好設定</a></nav></header><main>'''
+    head='''<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>智慧學習排程 Ver3.4</title><style>'''+CSS+'''</style><header><strong>大學生學習負擔分析與智慧排程</strong> <small style="color:white">Ver3.4</small><nav><a href="/">首頁／排程總覽</a><a href="/tasks">課程與任務</a><a href="/progress">學習進度／偏好設定</a></nav></header><main>'''
     if error: head+=f'<section class="warn" role="alert">{e(error)}</section>'
     else: head+=schedule_feedback(a,updated)
     if view=='tasks':
@@ -168,21 +168,17 @@ def page(db, view='home', edit=None, error='', updated='', confirm_course=None):
         for t in tasks:
             head+=f'<tr><td>{e(t["course"])}</td><td>{e(t["name"])}<br><small>{e(TYPES.get(canonical_kind(t.get("kind","assignment")),"未知類型"))}<br>{"固定截止" if is_hard_deadline(t) else "可補救"}</small></td><td>{t["due"]}</td><td>{e(t["importance"] if t["importance"] is not None else "未填")}</td><td>{e(t["hours"] if t["hours"] is not None else "未填")}</td><td class="schedule-cell">{task_plan(t,a,today)}</td><td><a href="/tasks?edit={t["id"]}">修改</a>　'+post('complete','恢復' if t['completed'] else '完成',id=t['id'],completed=1-t['completed'])+' '+post('delete','刪除',id=t['id'])+'</td></tr>'
         head+='</table></div></section>'
-        head+=schedule_warnings(a)+weekly_table(a)
-    elif view=='time':
-        head+='<section><h2>排程偏好</h2><p>不填每日上限即可自動推算；休息日不安排工作。舊版逐日容量不再使用。</p><form method="post" action="/preferences">'+field('limit','每日工時上限',p['limit'] if p['limit'] is not None else '', 'number','min="0" max="24" step="any"')
-        head+='<p>固定休息日：'+''.join(f'<label><input type="checkbox" name="rest{i}" value="1" '+('checked' if i in p['rest'] else '')+f'>星期{n}</label>' for i,n in enumerate('一二三四五六日'))+'</p>'
-        for k,label,options in [('buffer','提前完成天數',[0,1,2]),('session','建議工作時段（分鐘）',[30,45,60,90])]:
-            head+=f'<label>{label}<br><select name="{k}">'+''.join(f'<option value="{v}" '+('selected' if v==p[k] else '')+f'>{v}</option>' for v in options)+'</select></label>'
-        head+='<button>儲存設定</button></form></section>'
-        head+=schedule_warnings(a)+weekly_table(a)
-    elif view=='progress':
+    elif view in ('progress','time'):
         head+='<section><h2>學習進度</h2><p>更新剩餘工時（不是累計已讀時間），系統立即重新排程。填寫 0 代表完成；恢復任務時會帶回完成前的剩餘工時。</p><table><tr><th>任務</th><th>原估工時</th><th>剩餘工時</th><th>狀態</th></tr>'
         for t in tasks:
             h=t['remaining_hours']; status='已取消' if t['cancelled'] else '已完成' if t['completed'] else '進行中'
             head+=f'<tr><td>{e(t["course"])}／{e(t["name"])}</td><td>{e(t["hours"]) if t["hours"] is not None else "未知"}</td><td><form method="post" action="/progress"><input type="hidden" name="id" value="{t["id"]}">'+field('remaining','',h if h is not None else '', 'number','min="0" step="any" required')+f'<button>更新</button></form></td><td>{status} '+post('cancel','恢復安排' if t['cancelled'] else '取消安排',id=t['id'],value=1-t['cancelled'])+'</td></tr>'
         head+='</table></section>'
-        head+=schedule_warnings(a)+weekly_table(a)
+        head+='<section><h2>排程偏好</h2><form method="post" action="/preferences">'+field('limit','每日工時上限',p['limit'] if p['limit'] is not None else '', 'number','min="0" max="24" step="any"')
+        head+='<p>固定休息日：'+''.join(f'<label><input type="checkbox" name="rest{i}" value="1" '+('checked' if i in p['rest'] else '')+f'>星期{n}</label>' for i,n in enumerate('一二三四五六日'))+'</p>'
+        for k,label,options in [('buffer','提前完成天數',[0,1,2]),('session','建議工作時段（分鐘）',[30,45,60,90])]:
+            head+=f'<label>{label}<br><select name="{k}">'+''.join(f'<option value="{v}" '+('selected' if v==p[k] else '')+f'>{v}</option>' for v in options)+'</select></label>'
+        head+='<button>儲存設定</button></form></section>'
     else:
         week=a['weekly']; required=a['required']; head+='<div class="row">'
         for label,value in [('今日建議工時',f'{week[0]["hours"]:.2f} h'),('七天建議工時',f'{sum(d["hours"] for d in week):.2f} h'),('最低固定每日需求（原期限）',f'{required:g} h' if required is not None else '不可行'),('排程每日容量',f'{a["capacity"]:g} h')]:
@@ -199,7 +195,7 @@ class Handler(BaseHTTPRequestHandler):
     def respond(self,body,status=200):
         self.send_response(status); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.end_headers(); self.wfile.write(body)
     def do_GET(self):
-        u=urlparse(self.path); view={'/':'home','/tasks':'tasks','/time':'time','/calendar':'calendar','/progress':'progress'}.get(u.path,'home'); q=parse_qs(u.query)
+        u=urlparse(self.path); view={'/':'home','/tasks':'tasks','/time':'progress','/calendar':'home','/progress':'progress'}.get(u.path,'home'); q=parse_qs(u.query)
         self.respond(page(self.server.db,view,int(q['edit'][0]) if q.get('edit') and q['edit'][0].isdigit() else None,updated=q.get('updated',[''])[0],
                           confirm_course=int(q['delete_course'][0]) if q.get('delete_course') and q['delete_course'][0].isdigit() else None))
     def do_POST(self):
@@ -219,16 +215,16 @@ class Handler(BaseHTTPRequestHandler):
             elif action=='/cancel':
                 target='/progress'; db.cancel(v['id'],v['value'])
             elif action=='/preferences':
-                target='/time'; db.save_preferences(v['limit'],[i for i in range(7) if f'rest{i}' in v],v['buffer'],v['session'])
+                target='/progress'; db.save_preferences(v['limit'],[i for i in range(7) if f'rest{i}' in v],v['buffer'],v['session'])
             elif action=='/availability':
-                target='/time'
+                target='/progress'
                 db.set_availability_batch({day: hours for day, hours in v.items() if hours.strip()})
             else:
                 self.respond(b'Not found',404); return
             updated=action.lstrip('/')
             if updated in UPDATE_MESSAGES or updated=='course': target+='?'+urlencode({'updated':updated})
             self.send_response(303); self.send_header('Location',target); self.send_header('Cache-Control','no-store'); self.end_headers()
-        except Exception as ex: self.respond(page(db,{'/time':'time','/progress':'progress'}.get(target,'tasks'),error=str(ex)),400)
+        except Exception as ex: self.respond(page(db,{'/progress':'progress'}.get(target,'tasks'),error=str(ex)),400)
 if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('--db',default='study.db'); p.add_argument('--port',type=int,default=8765); args=p.parse_args()
     server=HTTPServer(('127.0.0.1',args.port),Handler); server.db=Database(args.db)
